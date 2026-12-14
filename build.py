@@ -251,7 +251,7 @@ PRICING = '''
     <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
     <label>Phone or WhatsApp <small>Optional</small><input name="phone" autocomplete="tel" maxlength="40"></label>
     <label>Discord username <small>Optional. We’ll open a private chat with you in our Discord and give you your member role</small><input name="discord" maxlength="40" autocapitalize="none" placeholder="e.g. alex_1234"></label>
-    <label>Referral code <small>Optional. Your friend’s Discord username. You both get 1 month free</small><input name="ref" maxlength="32" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="e.g. alex_1234"></label>
+    <label>Referral or promo code <small>Optional. A friend’s Discord username (you both get 1 month free), or a promo code</small><input name="ref" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="e.g. alex_1234"></label>
     <label class="full">What will you watch on?
       <select name="device" required><option value="">Choose a device</option><option>Fire TV Stick</option><option>Google TV / Android TV</option><option>Android phone or tablet</option><option>iPhone, iPad or Apple TV</option><option>Smart TV</option><option>Computer</option><option>Not sure yet</option></select></label>
     <label class="full">Channels
@@ -358,6 +358,7 @@ RENEW = '''
     <input type="hidden" name="c" value="">
     <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
     <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label class="full">Promo code <small>Optional</small><input name="promo" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
     <label class="full">Discord username <small>Optional. If you add it, your renewal opens in a private chat in our Discord</small><input name="discord" maxlength="40" autocapitalize="none" placeholder="e.g. alex_1234"></label>
     <label class="full">How would you like to pay?
       <select name="method"><option value="crypto">Crypto (USDT, USDC, BTC, LTC, DOGE, XRP, XLM, SOL)</option><option value="wise">Wise</option><option value="payid">PayID (Australia only)</option></select></label>
