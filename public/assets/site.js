@@ -56,10 +56,18 @@
     const head = document.querySelector('.renew-line');
     renewForm.querySelector('[name=c]').value = c;
     const stop = (text) => { head.textContent = text; renewForm.querySelectorAll('input, select, button').forEach((el) => { el.disabled = true; }); };
-    if (!c) stop('This page needs the renewal link we sent you. Ask us for it on Discord or at sales@mitsflix.com.');
-    else api('renew?c=' + c).then((r) => r.json()).then((j) => {
+    if (!c) {
+      // No renewal link: renew with the username and password from the app.
+      head.textContent = 'Renew with your Mitsflix username and password.';
+      renewForm.querySelectorAll('.by-login').forEach((el) => { el.hidden = false; el.querySelector('input').required = true; });
+    } else api('renew?c=' + c).then((r) => r.json()).then((j) => {
       if (!j.ok) return stop(j.error);
-      if (j.linked) return stop(`Line ${j.line} is already linked to you, so your renewal details come by email or Discord. Need a hand? Email sales@mitsflix.com.`);
+      if (j.linked) {   // already linked to someone: renew it with its password
+        head.textContent = `Renew line ${j.line}: enter its password from your app.`;
+        renewForm.querySelectorAll('.by-login').forEach((el) => { el.hidden = false; el.querySelector('input').required = true; });
+        renewForm.querySelector('[name=username]').value = j.line;
+        return;
+      }
       head.textContent = `Line ${j.line} ends on ${j.ends}. Renewing is $${j.price} AUD for 12 months.`;
       if (j.name) { const n = renewForm.querySelector('[name=name]'); if (!n.value) n.value = j.name; }
     }).catch(() => stop('We couldn’t load your renewal details. Check your connection and reload the page.'));

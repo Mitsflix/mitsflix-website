@@ -346,16 +346,18 @@ SUPPORT = '''
 '''
 
 RENEW = '''
-<div class="wrap page-head"><h1>Renew your Mitsflix</h1><p class="renew-line">Checking your renewal link…</p></div>
+<div class="wrap page-head"><h1>Renew your Mitsflix</h1><p class="renew-line">Checking…</p></div>
 
 <section style="padding-top:24px"><div class="wrap split">
   <div>
     <h2>Keep watching</h2>
-    <p>Add your email, and your Discord username if you use Discord, then choose how to pay. Your login and app set-up stay exactly the same.</p>
+    <p>Enter the username and password from your Mitsflix app (or use the renewal link we sent you), add your email, and choose how to pay. Your login and app set-up stay exactly the same.</p>
     <p class="muted">Once your details are added, we’ll send your renewal reminders automatically. Crypto, Wise and PayID payments renew your line straight away.</p>
   </div>
   <form class="order renew" data-done="Done! Check your email for your payment details.">
     <input type="hidden" name="c" value="">
+    <label class="by-login" hidden>Mitsflix username <small>As it is in your app</small><input name="username" maxlength="60" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
+    <label class="by-login" hidden>Mitsflix password<input name="password" maxlength="60" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
     <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
     <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
     <label class="full">Promo code <small>Optional</small><input name="promo" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
