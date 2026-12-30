@@ -52,6 +52,8 @@ export default {
     }
     if (/^\/watch(\/|$)/.test(url.pathname)) return Response.redirect(WATCH, 302);
     if (url.pathname.startsWith('/subs/')) return subtitles(req, env, url);
+    // The Mitsflix TV guide, kept by the bot (refreshed daily); Mitsflix Player loads it for every playlist.
+    if (url.pathname === '/guide.xml.gz' && env.TICKETS) return env.TICKETS.fetch(new Request('https://tickets/guide.xml.gz', { method: req.method }));
     // Sign-up, trial and renewal forms: handed to the bot as they are (visitor IP and location included).
     const api = url.pathname.match(/^\/api\/(order|trial|renew)$/);
     if (api && env.TICKETS) {
