@@ -52,6 +52,9 @@ export default {
     }
     if (/^\/watch(\/|$)/.test(url.pathname)) return Response.redirect(WATCH, 302);
     if (url.pathname.startsWith('/subs/')) return subtitles(req, env, url);
+    // Favourites saved to a customer's line (Mitsflix Player), handled by the bot.
+    const fav = url.pathname.match(/^\/api\/fav\/(load|save)$/);
+    if (fav && env.TICKETS) return env.TICKETS.fetch(new Request('https://tickets/fav/' + fav[1], { method: req.method, headers: req.headers, body: req.method === 'POST' ? req.body : undefined }));
     // The Mitsflix TV guide, kept by the bot (refreshed daily); Mitsflix Player loads it for every playlist.
     if (url.pathname === '/guide.xml.gz' && env.TICKETS) return env.TICKETS.fetch(new Request('https://tickets/guide.xml.gz', { method: req.method }));
     // Sign-up, trial and renewal forms: handed to the bot as they are (visitor IP and location included).
